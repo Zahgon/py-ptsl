@@ -27,28 +27,25 @@ class CommandError(RuntimeError):
         """
         `True` if command error message is marked as a warning.
         """
-        return self.error_responses[0].is_warning
+        pass
 
     @property
     def error_type(self) -> CommandErrorType:
         """
         :class:`ptsl.PTSL_pb2.CommandErrorType` enumeration value.
         """
-        return self.error_responses[0].command_error_type
+        pass
 
     @property
     def error_name(self) -> Optional[str]:
         """
         Error name, if available.
         """
-        if self.error_type in CommandErrorType.values():
-            return CommandErrorType.Name(self.error_type)
-
-        return None
+        pass
 
     @property
     def message(self) -> str:
         """
         Error message as returned by the client.
         """
-        return self.error_responses[0].command_error_message
+        pass

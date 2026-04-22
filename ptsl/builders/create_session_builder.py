@@ -22,61 +22,35 @@ class CreateSessionBuilder:
         :param value: Audio format for the new session. Acceptable
             values are "wave" or "aiff".
         """
-        if value == 'wave':
-            self._audio_format = SAF_WAVE
-        elif value == 'aiff':
-            self._audio_format = SAF_AIFF
-        else:
-            assert False, f"Invalid audio_format value {value}"
+        pass
 
     def wave_format(self):
-        self.audio_format("wave")
+        pass
 
     def aiff_format(self):
-        self.audio_format("aiff")
+        pass
 
     def sample_rate(self, value: int):
-        self._sample_rate = util.sample_rate_enum(value)
+        pass
 
     def bit_depth(self, value: int):
         """
         :param value: Bit depth for the new session. Acceptable
             values are `16`, `24` or `32`.
         """
-        if value == 16:
-            self._bit_depth = Bit16
-        elif value == 24:
-            self._bit_depth = Bit24
-        elif value == 32:
-            self._bit_depth = Bit32Float
-        else:
-            assert False, f"Invalid bit_depth value {value}"
+        pass
 
     def stereo_io_settings(self):
-        self._io_settings = IO_StereoMix
+        pass
 
     def smpte51_io_settings(self):
-        self._io_settings = IO_51SMPTEMix
+        pass
 
     def interleaved(self, value: bool):
-        self._is_interleaved = value
+        pass
 
     def create(self) -> None:
-        import pprint
-        op = ops.CId_CreateSession(
-            session_name=self._session_name,
-            file_type=self._audio_format,
-            sample_rate=self._sample_rate,
-            input_output_settings=self._io_settings,
-            is_interleaved=self._is_interleaved,
-            session_location=self._path,
-            bit_depth=self._bit_depth,
-            is_cloud_project=False,
-            create_from_template=False,
-        )
-        print("------")
-        pprint.pprint(op.request)
-        self._engine.client.run(op)
+        pass
 
 
 class CreateSessionFromTemplateBuilder(CreateSessionBuilder):
@@ -91,20 +65,7 @@ class CreateSessionFromTemplateBuilder(CreateSessionBuilder):
         super().__init__(engine, name, path)
 
     def create(self):
-        op = ops.CId_CreateSession(
-            session_name=self._session_name,
-            create_from_template=True,
-            template_group=self._template_group,
-            template_name=self._template_name,
-            file_type=self._audio_format,
-            sample_rate=self._sample_rate,
-            input_output_settings=self._io_settings,
-            is_interleaved=self._is_interleaved,
-            session_location=self._path,
-            bit_depth=self._bit_depth
-        )
-
-        self._engine.client.run(op)
+        pass
 
 
 class CreateSessionFromAAFBuilder(CreateSessionBuilder):
@@ -117,16 +78,4 @@ class CreateSessionFromAAFBuilder(CreateSessionBuilder):
         super().__init__(engine, name, path)
 
     def create(self):
-        op = ops.CId_CreateSession(
-            session_name=self._session_name,
-            file_type=self._audio_format,
-            sample_rate=self._sample_rate,
-            input_output_settings=self._io_settings,
-            is_interleaved=self._is_interleaved,
-            session_location=self._path,
-            bit_depth=self._bit_depth,
-            create_from_aaf=True,
-            path_to_aaf=self._aaf_path
-        )
-
-        self._engine.client.run(op)
+        pass

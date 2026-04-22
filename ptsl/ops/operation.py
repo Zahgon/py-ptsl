@@ -22,25 +22,15 @@ class Operation(Generic[Q, R]):
 
     @classmethod
     def request_body(cls) -> Q:
-        if cls.__name__.startswith("CId_"):
-            cls_name = cls.__name__[4:]
-            return getattr(pt, cls_name + "RequestBody", None)
-        else:
-            return getattr(
-                pt, cls.__name__ + "RequestBody", None)  # type: ignore
+        pass
 
     @classmethod
     def response_body(cls) -> R:
-        if cls.__name__.startswith("CId_"):
-            cls_name = cls.__name__[4:]
-            return getattr(pt, cls_name + "ResponseBody", None)
-        else:
-            return getattr(
-                pt, cls.__name__ + "ResponseBody", None)  # type: ignore
+        pass
 
     @classmethod
     def command_id(cls):
-        return getattr(pt, cls.__name__, -1)
+        pass
 
     def __init__(self, *args, **kwargs) -> None:
         rq = self.__class__.request_body()
@@ -63,7 +53,7 @@ class Operation(Generic[Q, R]):
         :param in_json: json from protobuf's `MessageToJson` method
         :returns: json to be used in the operation's request_body
         """
-        return in_json
+        pass
 
     def json_cleanup(self, in_json: str) -> str:
         """
@@ -76,17 +66,17 @@ class Operation(Generic[Q, R]):
         :returns: the json that will be passed to Protobuf's
         `json_format.Parse` method.
         """
-        return in_json
+        pass
 
     def on_empty_response_body(self):
         """
         The client calls this when the server reponds.
         """
-        self.response = None  # type: ignore
+        pass
 
     def on_response_body(self, response_body: R):
         """
         The client calls this when the server responds with a JSON
         `pt.ResponseBody`.
         """
-        self.response = response_body
+        pass

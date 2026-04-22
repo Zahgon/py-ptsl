@@ -37,97 +37,58 @@ class ImportSessionDataBuilder:
         self._adjust_session_start = False
 
     def link_to_source_audio(self):
-        self._audio_media_option = LinkToSourceAudio
+        pass
 
     def copy_from_source_audio(self):
-        self._audio_media_option = CopyFromSourceAudio
+        pass
 
     def consolidate_from_source_audio(self, handles_ms: int = 1000):
-        self._audio_media_option = ConsolidateFromSourceAudio
-        self._handles_ms = handles_ms
+        pass
 
     def force_audio_to_session_format(self):
-        self._audio_media_option = ForceToTargetSessionFormat
+        pass
 
     def link_to_source_video(self):
-        self._video_media_option = LinkToSourceVideo
+        pass
 
     def copy_from_source_video(self):
-        self._video_media_option = CopyFromSourceVideo
+        pass
 
     def match_tracks(self):
-        self._match_track_option = MT_MatchTracks
+        pass
 
     def import_as_new_tracks(self):
-        self._match_track_option = MT_ImportAsNewTrack
+        pass
 
     def replace_playlists(self):
-        self._playlist_option = ImportReplaceExistingPlaylists
+        pass
 
     def overlay_playlists(self):
-        self._playlist_option = ImportOverlayNewOnExistingPlaylists
+        pass
 
     def use_track_data_preset(self, preset_path: str):
-        self._track_data_preset = preset_path
+        pass
 
     def import_clip_gain(self):
-        self._import_clip_gain = True
+        pass
 
     def import_clips_and_media(self):
-        self._import_clips_and_media = True
+        pass
 
     def import_volume_automation(self):
-        self._import_volume_automation = True
+        pass
 
     def maintain_absolute_timecode(self):
-        self._timecode_mapping_option = MaintainAbsoluteTimeCodeValues
+        pass
 
     def maintain_relative_timecode(self):
-        self._timecode_mapping_option = MaintainRelativeTimeCodeValues
+        pass
 
     def map_start_timecode(self, to_time: str):
-        self._timecode_mapping_option = MapStartTimeCodeTo
-        self._timecode_mapping_start_time = to_time
+        pass
 
     def adjust_start_timecode_to_match_source(self):
-        self._adjust_session_start = True
+        pass
 
     def import_data(self):
-        import_type = self._import_type
-
-        track_data_import = TrackDataToImport(
-            track_data_preset_path=self._track_data_preset,
-            clip_gain=self._import_clip_gain,
-            clips_and_media=self._import_clips_and_media,
-            volume_automation=self._import_volume_automation
-        )
-
-        adj = self._adjust_session_start
-        session_data = SessionData(
-            audio_options=self._audio_media_option,
-            audio_handle_size=self._handles_ms,
-            video_options=self._video_media_option,
-            match_options=self._match_track_option,
-            playlist_options=self._playlist_option,
-            track_data_to_import=track_data_import,
-            timecode_mapping_units=self._timecode_mapping_option,
-            timecode_mapping_start_time=self._timecode_mapping_start_time,
-            adjust_session_start_time_to_match_source=adj,
-        )
-
-        audio_data = AudioData(
-            file_list=None,
-            audio_operations=None,
-            destination_path=None,
-            destination=None,
-            location=None
-        )
-
-        op = ops.CId_Import(
-            session_path=self._session_path,
-            import_type=import_type,
-            session_data=session_data,
-            audio_data=audio_data
-        )
-
-        self._engine.client.run(op)
+        pass

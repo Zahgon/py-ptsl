@@ -14,17 +14,10 @@ class CId_GetTrackList(Operation):
 
     def json_cleanup(self, in_json: str) -> str:
 
-        def empty_dict_to_empty_list(dct):
-            if 'track_list' in dct and dct['track_list'] == {}:
-                dct['track_list'] = []
-
-            return dct
-
-        decoded = json.loads(in_json, object_hook=empty_dict_to_empty_list)
-        return json.dumps(decoded)
+        pass
 
     def on_empty_response_body(self):
-        self.track_list = []
+        pass
 
     def on_response_body(self, body: pt.GetTrackListResponseBody):
-        self.track_list.extend(body.track_list)
+        pass
